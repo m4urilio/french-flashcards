@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>200 Mots — Palavras em Francês</title>
+<meta name="description" content="Aprenda as 200 palavras mais usadas em francês, uma de cada vez.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue:#0B2A5B;
+    --blue-bright:#1D4ED8;
+    --red:#D7263D;
+    --white:#FFFFFF;
+    --paper:#FAFAF8;
+    --ink:#12151C;
+    --muted:#6B7280;
+    --hairline:#E5E2DA;
+    --card-radius: 18px;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+  }
+
+  /* Signature: tricolor rule on the edge */
+  .flag-rule{
+    position:fixed;
+    top:0; left:0;
+    width:6px; height:100vh;
+    display:flex;
+    flex-direction:column;
+    z-index:5;
+  }
+  .flag-rule span{flex:1;}
+  .flag-rule span:nth-child(1){background:var(--blue-bright);}
+  .flag-rule span:nth-child(2){background:var(--white); border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline);}
+  .flag-rule span:nth-child(3){background:var(--red);}
+
+  .app{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding: 24px 24px 24px 34px;
+  }
+
+  .stage{
+    width:100%;
+    max-width:560px;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+  }
+
+  .top-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-bottom:18px;
+  }
+
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+    font-weight:600;
+  }
+
+  .counter{
+    font-size:12px;
+    letter-spacing:.08em;
+    color:var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-track{
+    height:3px;
+    width:100%;
+    background:var(--hairline);
+    border-radius:3px;
+    overflow:hidden;
+    margin-bottom:36px;
+  }
+  .progress-fill{
+    height:100%;
+    background: linear-gradient(90deg, var(--blue-bright), var(--red));
+    width:0%;
+    transition:width .35s ease;
+  }
+
+  .card{
+    position:relative;
+    background:var(--white);
+    border:1px solid var(--hairline);
+    border-radius:var(--card-radius);
+    padding:56px 40px 44px;
+    text-align:center;
+    box-shadow: 0 1px 2px rgba(18,21,28,.03), 0 12px 32px rgba(18,21,28,.05);
+    cursor:pointer;
+    user-select:none;
+    min-height:300px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    transition: transform .18s ease, opacity .18s ease;
+  }
+  .card.enter{ opacity:0; transform: translateY(6px); }
+
+  .word-fr{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:clamp(34px, 7vw, 52px);
+    line-height:1.05;
+    color:var(--blue);
+    margin:0 0 10px;
+  }
+
+  .word-pt{
+    font-size:16px;
+    color:var(--red);
+    font-weight:600;
+    letter-spacing:.02em;
+    margin:0 0 28px;
+  }
+
+  .divider{
+    width:36px;
+    height:2px;
+    background:var(--hairline);
+    margin:0 auto 28px;
+  }
+
+  .example-fr{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:19px;
+    color:var(--ink);
+    margin:0 0 8px;
+    line-height:1.5;
+  }
+
+  .example-pt{
+    font-size:14.5px;
+    color:var(--muted);
+    margin:0;
+    line-height:1.5;
+  }
+
+  .nav-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:28px;
+    gap:12px;
+  }
+
+  button.nav-btn{
+    -webkit-appearance:none;
+    appearance:none;
+    border:1px solid var(--hairline);
+    background:var(--white);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    padding:13px 20px;
+    border-radius:12px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    transition: background .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  button.nav-btn:hover{ border-color:var(--blue-bright); }
+  button.nav-btn:active{ transform: scale(.97); }
+  button.nav-btn:focus-visible{ outline:2px solid var(--blue-bright); outline-offset:2px; }
+  button.nav-btn:disabled{ opacity:.35; cursor:default; }
+
+  button.nav-btn.primary{
+    background:var(--blue);
+    border-color:var(--blue);
+    color:var(--white);
+  }
+  button.nav-btn.primary:hover{ background:var(--blue-bright); border-color:var(--blue-bright); }
+
+  .hint{
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+    margin-top:20px;
+    letter-spacing:.02em;
+  }
+  .hint kbd{
+    font-family:'Inter',sans-serif;
+    border:1px solid var(--hairline);
+    border-radius:4px;
+    padding:1px 5px;
+    font-size:11px;
+  }
+
+  @media (max-width:480px){
+    .app{ padding:16px 16px 16px 22px; }
+    .card{ padding:44px 24px 32px; min-height:260px; }
+    .hint{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="flag-rule"><span></span><span></span><span></span></div>
+
+<div class="app">
+  <div class="stage">
+    <div class="top-row">
+      <span class="eyebrow" id="category">Verbos comuns</span>
+      <span class="counter" id="counter">1 / 200</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+    <div class="card" id="card" tabindex="0" role="button" aria-label="Toque para avançar">
+      <p class="word-fr" id="wordFr">mot</p>
+      <p class="word-pt" id="wordPt">palavra</p>
+      <div class="divider"></div>
+      <p class="example-fr" id="exampleFr">Exemple.</p>
+      <p class="example-pt" id="examplePt">Exemplo.</p>
+    </div>
+
+    <div class="nav-row">
+      <button class="nav-btn" id="prevBtn" aria-label="Palavra anterior">← Anterior</button>
+      <button class="nav-btn primary" id="nextBtn" aria-label="Próxima palavra">Próxima →</button>
+    </div>
+
+    <p class="hint">Use <kbd>←</kbd> <kbd>→</kbd> ou toque no cartão para navegar</p>
+  </div>
+</div>
+
+<script>
+  const WORDS = [{"word": "être", "translation": "ser/estar", "example_fr": "Je suis fatigué ce soir.", "example_pt": "Estou cansado esta noite.", "category": "Verbos comuns (50)"}, {"word": "avoir", "translation": "ter", "example_fr": "Tu as un stylo ?", "example_pt": "Você tem uma caneta?", "category": "Verbos comuns (50)"}, {"word": "faire", "translation": "fazer", "example_fr": "Qu'est-ce que tu fais demain ?", "example_pt": "O que você vai fazer amanhã?", "category": "Verbos comuns (50)"}, {"word": "aller", "translation": "ir", "example_fr": "Nous allons au marché.", "example_pt": "Nós vamos ao mercado.", "category": "Verbos comuns (50)"}, {"word": "venir", "translation": "vir", "example_fr": "Elle vient chez moi ce soir.", "example_pt": "Ela vem à minha casa esta noite.", "category": "Verbos comuns (50)"}, {"word": "pouvoir", "translation": "poder", "example_fr": "Je peux t'aider si tu veux.", "example_pt": "Eu posso te ajudar se você quiser.", "category": "Verbos comuns (50)"}, {"word": "vouloir", "translation": "querer", "example_fr": "Il veut un café.", "example_pt": "Ele quer um café.", "category": "Verbos comuns (50)"}, {"word": "devoir", "translation": "dever/precisar", "example_fr": "Tu dois finir tes devoirs.", "example_pt": "Você precisa terminar sua lição de casa.", "category": "Verbos comuns (50)"}, {"word": "savoir", "translation": "saber", "example_fr": "Je ne sais pas où est la clé.", "example_pt": "Não sei onde está a chave.", "category": "Verbos comuns (50)"}, {"word": "dire", "translation": "dizer", "example_fr": "Dis-moi la vérité.", "example_pt": "Me diga a verdade.", "category": "Verbos comuns (50)"}, {"word": "voir", "translation": "ver", "example_fr": "Je vois la table près de la fenêtre.", "example_pt": "Eu vejo a mesa perto da janela.", "category": "Verbos comuns (50)"}, {"word": "prendre", "translation": "pegar", "example_fr": "Prends ton sac, on part !", "example_pt": "Pegue sua bolsa, vamos sair!", "category": "Verbos comuns (50)"}, {"word": "donner", "translation": "dar", "example_fr": "Donne-moi le téléphone, s'il te plaît.", "example_pt": "Me dê o telefone, por favor.", "category": "Verbos comuns (50)"}, {"word": "parler", "translation": "falar", "example_fr": "Nous parlons français à la maison.", "example_pt": "Nós falamos francês em casa.", "category": "Verbos comuns (50)"}, {"word": "aimer", "translation": "gostar/amar", "example_fr": "J'aime ce livre.", "example_pt": "Eu gosto deste livro.", "category": "Verbos comuns (50)"}, {"word": "trouver", "translation": "encontrar", "example_fr": "Je ne trouve pas mes clés.", "example_pt": "Não encontro minhas chaves.", "category": "Verbos comuns (50)"}, {"word": "penser", "translation": "pensar", "example_fr": "Je pense que c'est une bonne idée.", "example_pt": "Acho que é uma boa ideia.", "category": "Verbos comuns (50)"}, {"word": "croire", "translation": "acreditar", "example_fr": "Je crois qu'il va pleuvoir.", "example_pt": "Acho que vai chover.", "category": "Verbos comuns (50)"}, {"word": "demander", "translation": "pedir/perguntar", "example_fr": "Je vais demander l'addition.", "example_pt": "Vou pedir a conta.", "category": "Verbos comuns (50)"}, {"word": "rester", "translation": "ficar", "example_fr": "Reste ici avec moi.", "example_pt": "Fique aqui comigo.", "category": "Verbos comuns (50)"}, {"word": "arriver", "translation": "chegar", "example_fr": "Le train arrive à quelle heure ?", "example_pt": "O trem chega a que horas?", "category": "Verbos comuns (50)"}, {"word": "entrer", "translation": "entrar", "example_fr": "Entre, la porte est ouverte.", "example_pt": "Entre, a porta está aberta.", "category": "Verbos comuns (50)"}, {"word": "sortir", "translation": "sair", "example_fr": "Je sors du bureau à dix-huit heures.", "example_pt": "Eu saio do escritório às dezoito horas.", "category": "Verbos comuns (50)"}, {"word": "passer", "translation": "passar", "example_fr": "Le facteur passe le matin.", "example_pt": "O carteiro passa de manhã.", "category": "Verbos comuns (50)"}, {"word": "regarder", "translation": "olhar/assistir", "example_fr": "On regarde un film ce soir ?", "example_pt": "A gente assiste um filme hoje à noite?", "category": "Verbos comuns (50)"}, {"word": "écouter", "translation": "escutar", "example_fr": "Écoute cette chanson, elle est belle.", "example_pt": "Escuta essa música, ela é linda.", "category": "Verbos comuns (50)"}, {"word": "comprendre", "translation": "entender", "example_fr": "Je ne comprends pas cette phrase.", "example_pt": "Não entendo essa frase.", "category": "Verbos comuns (50)"}, {"word": "connaître", "translation": "conhecer", "example_fr": "Tu connais ce restaurant ?", "example_pt": "Você conhece esse restaurante?", "category": "Verbos comuns (50)"}, {"word": "appeler", "translation": "chamar/ligar", "example_fr": "Je vais t'appeler ce soir.", "example_pt": "Vou te ligar hoje à noite.", "category": "Verbos comuns (50)"}, {"word": "répondre", "translation": "responder", "example_fr": "Réponds à ma question.", "example_pt": "Responda minha pergunta.", "category": "Verbos comuns (50)"}, {"word": "mettre", "translation": "colocar", "example_fr": "Mets la clé sur la table.", "example_pt": "Coloca a chave na mesa.", "category": "Verbos comuns (50)"}, {"word": "manger", "translation": "comer", "example_fr": "On mange à quelle heure ?", "example_pt": "A gente come a que horas?", "category": "Verbos comuns (50)"}, {"word": "boire", "translation": "beber", "example_fr": "Je bois un verre d'eau.", "example_pt": "Estou bebendo um copo d'água.", "category": "Verbos comuns (50)"}, {"word": "acheter", "translation": "comprar", "example_fr": "Je dois acheter du pain.", "example_pt": "Preciso comprar pão.", "category": "Verbos comuns (50)"}, {"word": "payer", "translation": "pagar", "example_fr": "Qui va payer l'addition ?", "example_pt": "Quem vai pagar a conta?", "category": "Verbos comuns (50)"}, {"word": "travailler", "translation": "trabalhar", "example_fr": "Je travaille tous les jours.", "example_pt": "Eu trabalho todos os dias.", "category": "Verbos comuns (50)"}, {"word": "habiter", "translation": "morar", "example_fr": "J'habite dans un petit appartement.", "example_pt": "Moro num apartamento pequeno.", "category": "Verbos comuns (50)"}, {"word": "ouvrir", "translation": "abrir", "example_fr": "Ouvre la fenêtre, s'il te plaît.", "example_pt": "Abre a janela, por favor.", "category": "Verbos comuns (50)"}, {"word": "fermer", "translation": "fechar", "example_fr": "Ferme la porte derrière toi.", "example_pt": "Fecha a porta atrás de você.", "category": "Verbos comuns (50)"}, {"word": "attendre", "translation": "esperar", "example_fr": "Attends-moi devant l'école.", "example_pt": "Me espera na frente da escola.", "category": "Verbos comuns (50)"}, {"word": "commencer", "translation": "começar", "example_fr": "Le film commence à vingt heures.", "example_pt": "O filme começa às vinte horas.", "category": "Verbos comuns (50)"}, {"word": "finir", "translation": "terminar", "example_fr": "Je finis mon travail à midi.", "example_pt": "Termino meu trabalho ao meio-dia.", "category": "Verbos comuns (50)"}, {"word": "chercher", "translation": "procurar", "example_fr": "Je cherche mes lunettes.", "example_pt": "Estou procurando meus óculos.", "category": "Verbos comuns (50)"}, {"word": "montrer", "translation": "mostrar", "example_fr": "Montre-moi la photo.", "example_pt": "Me mostra a foto.", "category": "Verbos comuns (50)"}, {"word": "utiliser", "translation": "usar", "example_fr": "J'utilise ce couteau pour couper le pain.", "example_pt": "Uso essa faca para cortar o pão.", "category": "Verbos comuns (50)"}, {"word": "jouer", "translation": "jogar/brincar", "example_fr": "Les enfants jouent dans le jardin.", "example_pt": "As crianças brincam no jardim.", "category": "Verbos comuns (50)"}, {"word": "marcher", "translation": "andar/funcionar", "example_fr": "La télé ne marche plus.", "example_pt": "A TV não funciona mais.", "category": "Verbos comuns (50)"}, {"word": "conduire", "translation": "dirigir", "example_fr": "Il conduit très prudemment.", "example_pt": "Ele dirige com muita prudência.", "category": "Verbos comuns (50)"}, {"word": "envoyer", "translation": "enviar", "example_fr": "Envoie-moi le message.", "example_pt": "Me envia a mensagem.", "category": "Verbos comuns (50)"}, {"word": "oublier", "translation": "esquecer", "example_fr": "J'ai oublié mon parapluie.", "example_pt": "Esqueci meu guarda-chuva.", "category": "Verbos comuns (50)"}, {"word": "la table", "translation": "a mesa", "example_fr": "Le café est sur la table.", "example_pt": "O café está na mesa.", "category": "Objetos do dia a dia (50)"}, {"word": "la chaise", "translation": "a cadeira", "example_fr": "Assieds-toi sur cette chaise.", "example_pt": "Senta nessa cadeira.", "category": "Objetos do dia a dia (50)"}, {"word": "le lit", "translation": "a cama", "example_fr": "Je vais faire le lit.", "example_pt": "Vou arrumar a cama.", "category": "Objetos do dia a dia (50)"}, {"word": "la porte", "translation": "a porta", "example_fr": "Ferme la porte, il fait froid.", "example_pt": "Fecha a porta, está frio.", "category": "Objetos do dia a dia (50)"}, {"word": "la fenêtre", "translation": "a janela", "example_fr": "Ouvre la fenêtre pour aérer.", "example_pt": "Abre a janela para arejar.", "category": "Objetos do dia a dia (50)"}, {"word": "le téléphone", "translation": "o telefone", "example_fr": "Mon téléphone est presque déchargé.", "example_pt": "Meu telefone está quase sem bateria.", "category": "Objetos do dia a dia (50)"}, {"word": "la clé", "translation": "a chave", "example_fr": "J'ai perdu la clé de la maison.", "example_pt": "Perdi a chave de casa.", "category": "Objetos do dia a dia (50)"}, {"word": "le sac", "translation": "a bolsa/sacola", "example_fr": "Mets ça dans le sac.", "example_pt": "Coloca isso na bolsa.", "category": "Objetos do dia a dia (50)"}, {"word": "le livre", "translation": "o livro", "example_fr": "Ce livre est très intéressant.", "example_pt": "Esse livre é muito interessante.", "category": "Objetos do dia a dia (50)"}, {"word": "le stylo", "translation": "a caneta", "example_fr": "Prête-moi ton stylo, s'il te plaît.", "example_pt": "Me empresta sua caneta, por favor.", "category": "Objetos do dia a dia (50)"}, {"word": "le papier", "translation": "o papel", "example_fr": "J'ai écrit son nom sur un papier.", "example_pt": "Escrevi o nome dela num papel.", "category": "Objetos do dia a dia (50)"}, {"word": "la lumière", "translation": "a luz", "example_fr": "Éteins la lumière avant de partir.", "example_pt": "Apaga a luz antes de sair.", "category": "Objetos do dia a dia (50)"}, {"word": "le miroir", "translation": "o espelho", "example_fr": "Elle se regarde dans le miroir.", "example_pt": "Ela se olha no espelho.", "category": "Objetos do dia a dia (50)"}, {"word": "la voiture", "translation": "o carro", "example_fr": "La voiture est garée devant chez moi.", "example_pt": "O carro está estacionado na frente da minha casa.", "category": "Objetos do dia a dia (50)"}, {"word": "le verre", "translation": "o copo", "example_fr": "Je voudrais un verre d'eau.", "example_pt": "Eu gostaria de um copo d'água.", "category": "Objetos do dia a dia (50)"}, {"word": "la tasse", "translation": "a xícara", "example_fr": "Il boit son café dans une grande tasse.", "example_pt": "Ele bebe o café numa xícara grande.", "category": "Objetos do dia a dia (50)"}, {"word": "l'assiette", "translation": "o prato", "example_fr": "Mets la viande dans ton assiette.", "example_pt": "Coloca a carne no seu prato.", "category": "Objetos do dia a dia (50)"}, {"word": "le couteau", "translation": "a faca", "example_fr": "Fais attention avec ce couteau.", "example_pt": "Toma cuidado com essa faca.", "category": "Objetos do dia a dia (50)"}, {"word": "la fourchette", "translation": "o garfo", "example_fr": "Il manque une fourchette sur la table.", "example_pt": "Falta um garfo na mesa.", "category": "Objetos do dia a dia (50)"}, {"word": "la cuillère", "translation": "a colher", "example_fr": "Passe-moi une cuillère, s'il te plaît.", "example_pt": "Me passa uma colher, por favor.", "category": "Objetos do dia a dia (50)"}, {"word": "le tapis", "translation": "o tapete", "example_fr": "Le chat dort sur le tapis.", "example_pt": "O gato dorme no tapete.", "category": "Objetos do dia a dia (50)"}, {"word": "l'armoire", "translation": "o armário", "example_fr": "Range tes vêtements dans l'armoire.", "example_pt": "Guarda suas roupas no armário.", "category": "Objetos do dia a dia (50)"}, {"word": "le sac à main", "translation": "a bolsa de mão", "example_fr": "Elle a laissé son sac à main au bureau.", "example_pt": "Ela deixou a bolsa no escritório.", "category": "Objetos do dia a dia (50)"}, {"word": "la montre", "translation": "o relógio de pulso", "example_fr": "Ta montre est en avance.", "example_pt": "Seu relógio está adiantado.", "category": "Objetos do dia a dia (50)"}, {"word": "le parapluie", "translation": "o guarda-chuva", "example_fr": "Prends ton parapluie, il va pleuvoir.", "example_pt": "Pega seu guarda-chuva, vai chover.", "category": "Objetos do dia a dia (50)"}, {"word": "les lunettes", "translation": "os óculos", "example_fr": "Où sont mes lunettes ?", "example_pt": "Onde estão meus óculos?", "category": "Objetos do dia a dia (50)"}, {"word": "l'ordinateur", "translation": "o computador", "example_fr": "Mon ordinateur est trop lent.", "example_pt": "Meu computador está muito lento.", "category": "Objetos do dia a dia (50)"}, {"word": "la valise", "translation": "a mala", "example_fr": "J'ai fait ma valise pour le voyage.", "example_pt": "Fiz minha mala para a viagem.", "category": "Objetos do dia a dia (50)"}, {"word": "le vêtement", "translation": "a roupa", "example_fr": "Ce vêtement te va très bien.", "example_pt": "Essa roupa fica muito bem em você.", "category": "Objetos do dia a dia (50)"}, {"word": "la chemise", "translation": "a camisa", "example_fr": "Il porte une chemise blanche.", "example_pt": "Ele está vestindo uma camisa branca.", "category": "Objetos do dia a dia (50)"}, {"word": "les chaussures", "translation": "os sapatos", "example_fr": "Enlève tes chaussures avant d'entrer.", "example_pt": "Tira os sapatos antes de entrar.", "category": "Objetos do dia a dia (50)"}, {"word": "le rideau", "translation": "a cortina", "example_fr": "Ferme le rideau, il y a trop de soleil.", "example_pt": "Fecha a cortina, tem muito sol.", "category": "Objetos do dia a dia (50)"}, {"word": "le savon", "translation": "o sabonete", "example_fr": "Il n'y a plus de savon dans la salle de bain.", "example_pt": "Não tem mais sabonete no banheiro.", "category": "Objetos do dia a dia (50)"}, {"word": "la brosse à dents", "translation": "a escova de dente", "example_fr": "N'oublie pas ta brosse à dents.", "example_pt": "Não esquece sua escova de dente.", "category": "Objetos do dia a dia (50)"}, {"word": "le réveil", "translation": "o despertador", "example_fr": "Le réveil sonne à sept heures.", "example_pt": "O despertador toca às sete horas.", "category": "Objetos do dia a dia (50)"}, {"word": "la lampe", "translation": "o abajur/luminária", "example_fr": "Allume la lampe, il fait sombre.", "example_pt": "Acende o abajur, está escuro.", "category": "Objetos do dia a dia (50)"}, {"word": "le frigo", "translation": "a geladeira", "example_fr": "Il y a du fromage dans le frigo.", "example_pt": "Tem queijo na geladeira.", "category": "Objetos do dia a dia (50)"}, {"word": "la cuisine", "translation": "a cozinha", "example_fr": "On mange dans la cuisine ce soir.", "example_pt": "A gente come na cozinha hoje.", "category": "Objetos do dia a dia (50)"}, {"word": "la salle de bain", "translation": "o banheiro", "example_fr": "La salle de bain est au fond du couloir.", "example_pt": "O banheiro fica no fim do corredor.", "category": "Objetos do dia a dia (50)"}, {"word": "le canapé", "translation": "o sofá", "example_fr": "Je regarde la télé sur le canapé.", "example_pt": "Estou assistindo TV no sofá.", "category": "Objetos do dia a dia (50)"}, {"word": "la télé", "translation": "a TV", "example_fr": "Éteins la télé, il est tard.", "example_pt": "Desliga a TV, é tarde.", "category": "Objetos do dia a dia (50)"}, {"word": "le pain", "translation": "o pão", "example_fr": "Va acheter du pain, s'il te plaît.", "example_pt": "Vai comprar pão, por favor.", "category": "Objetos do dia a dia (50)"}, {"word": "l'eau", "translation": "a água", "example_fr": "Tu veux un peu d'eau ?", "example_pt": "Você quer um pouco de água?", "category": "Objetos do dia a dia (50)"}, {"word": "le café", "translation": "o café", "example_fr": "Je prends toujours un café le matin.", "example_pt": "Eu sempre tomo um café de manhã.", "category": "Objetos do dia a dia (50)"}, {"word": "le sel", "translation": "o sal", "example_fr": "Passe-moi le sel, s'il te plaît.", "example_pt": "Me passa o sal, por favor.", "category": "Objetos do dia a dia (50)"}, {"word": "le sucre", "translation": "o açúcar", "example_fr": "Tu prends du sucre dans ton thé ?", "example_pt": "Você põe açúcar no seu chá?", "category": "Objetos do dia a dia (50)"}, {"word": "le portefeuille", "translation": "a carteira", "example_fr": "J'ai laissé mon portefeuille à la maison.", "example_pt": "Deixei minha carteira em casa.", "category": "Objetos do dia a dia (50)"}, {"word": "la monnaie", "translation": "o troco/dinheiro miúdo", "example_fr": "Vous avez de la monnaie ?", "example_pt": "Você tem troco?", "category": "Objetos do dia a dia (50)"}, {"word": "le billet", "translation": "a nota/bilhete", "example_fr": "J'ai payé avec un billet de vingt euros.", "example_pt": "Paguei com uma nota de vinte euros.", "category": "Objetos do dia a dia (50)"}, {"word": "le sac de courses", "translation": "a sacola de compras", "example_fr": "Aide-moi à porter les sacs de courses.", "example_pt": "Me ajuda a carregar as sacolas de compras.", "category": "Objetos do dia a dia (50)"}, {"word": "la maison", "translation": "a casa", "example_fr": "Je rentre à la maison à sept heures.", "example_pt": "Volto para casa às sete horas.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "l'appartement", "translation": "o apartamento", "example_fr": "Ils cherchent un appartement plus grand.", "example_pt": "Eles estão procurando um apartamento maior.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "la rue", "translation": "a rua", "example_fr": "Cette rue est très calme.", "example_pt": "Essa rua é bem tranquila.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "la ville", "translation": "a cidade", "example_fr": "J'adore cette ville.", "example_pt": "Eu adoro essa cidade.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le quartier", "translation": "o bairro", "example_fr": "On a déménagé dans un nouveau quartier.", "example_pt": "A gente se mudou para um bairro novo.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "l'école", "translation": "a escola", "example_fr": "Les enfants sont à l'école.", "example_pt": "As crianças estão na escola.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le travail", "translation": "o trabalho", "example_fr": "J'ai beaucoup de travail cette semaine.", "example_pt": "Tenho muito trabalho essa semana.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le bureau", "translation": "o escritório", "example_fr": "Je suis encore au bureau.", "example_pt": "Ainda estou no escritório.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le magasin", "translation": "a loja", "example_fr": "Le magasin ferme à vingt heures.", "example_pt": "A loja fecha às vinte horas.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le marché", "translation": "o mercado/feira", "example_fr": "On va au marché le dimanche.", "example_pt": "A gente vai à feira aos domingos.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le restaurant", "translation": "o restaurante", "example_fr": "On réserve une table dans ce restaurant ?", "example_pt": "A gente reserva uma mesa nesse restaurante?", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "l'hôpital", "translation": "o hospital", "example_fr": "Elle travaille dans un hôpital.", "example_pt": "Ela trabalha em um hospital.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le bus", "translation": "o ônibus", "example_fr": "J'attends le bus depuis vingt minutes.", "example_pt": "Estou esperando o ônibus há vinte minutos.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le train", "translation": "o trem", "example_fr": "Le train part dans dix minutes.", "example_pt": "O trem parte em dez minutos.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "l'avion", "translation": "o avião", "example_fr": "Notre avion décolle à minuit.", "example_pt": "Nosso avião decola à meia-noite.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "la gare", "translation": "a estação de trem", "example_fr": "On se retrouve devant la gare.", "example_pt": "A gente se encontra em frente à estação.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "l'ami / l'amie", "translation": "o amigo / a amiga", "example_fr": "C'est mon meilleur ami.", "example_pt": "Esse é meu melhor amigo.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "la famille", "translation": "a família", "example_fr": "Ma famille habite loin d'ici.", "example_pt": "Minha família mora longe daqui.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le père", "translation": "o pai", "example_fr": "Mon père travaille beaucoup.", "example_pt": "Meu pai trabalha muito.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "la mère", "translation": "a mãe", "example_fr": "Ma mère cuisine très bien.", "example_pt": "Minha mãe cozinha muito bem.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le frère", "translation": "o irmão", "example_fr": "Mon frère habite à Paris.", "example_pt": "Meu irmão mora em Paris.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "la sœur", "translation": "a irmã", "example_fr": "Ma sœur arrive demain.", "example_pt": "Minha irmã chega amanhã.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "l'enfant", "translation": "a criança", "example_fr": "L'enfant dort déjà.", "example_pt": "A criança já está dormindo.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "l'homme", "translation": "o homem", "example_fr": "Cet homme travaille avec moi.", "example_pt": "Esse homem trabalha comigo.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "la femme", "translation": "a mulher", "example_fr": "Cette femme est très gentille.", "example_pt": "Essa mulher é muito gentil.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le monsieur", "translation": "o senhor", "example_fr": "Ce monsieur cherche la sortie.", "example_pt": "Esse senhor está procurando a saída.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "la dame", "translation": "a senhora", "example_fr": "La dame attend le bus.", "example_pt": "A senhora está esperando o ônibus.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le nom", "translation": "o nome", "example_fr": "Quel est ton nom ?", "example_pt": "Qual é o seu nome?", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le temps", "translation": "o tempo", "example_fr": "Je n'ai pas le temps aujourd'hui.", "example_pt": "Não tenho tempo hoje.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le jour", "translation": "o dia", "example_fr": "C'est un beau jour pour se promener.", "example_pt": "É um belo dia para passear.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "la nuit", "translation": "a noite", "example_fr": "Il travaille souvent la nuit.", "example_pt": "Ele trabalha frequentemente à noite.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le matin", "translation": "a manhã", "example_fr": "Je cours tous les matins.", "example_pt": "Eu corro todas as manhãs.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le soir", "translation": "o entardecer/à noite", "example_fr": "On se voit ce soir ?", "example_pt": "A gente se vê hoje à noite?", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "l'heure", "translation": "a hora", "example_fr": "Il est quelle heure ?", "example_pt": "Que horas são?", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "la semaine", "translation": "a semana", "example_fr": "Cette semaine, je suis très occupé.", "example_pt": "Essa semana estou muito ocupado.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "l'année", "translation": "o ano", "example_fr": "L'année prochaine, on part en voyage.", "example_pt": "Ano que vem, a gente viaja.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "l'argent", "translation": "o dinheiro", "example_fr": "Je n'ai plus d'argent sur moi.", "example_pt": "Não tenho mais dinheiro comigo.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le prix", "translation": "o preço", "example_fr": "Le prix a beaucoup augmenté.", "example_pt": "O preço aumentou muito.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le problème", "translation": "o problema", "example_fr": "On a un petit problème.", "example_pt": "A gente tem um probleminha.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "l'idée", "translation": "a ideia", "example_fr": "C'est une bonne idée.", "example_pt": "É uma boa ideia.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "la question", "translation": "a pergunta", "example_fr": "J'ai une question pour toi.", "example_pt": "Tenho uma pergunta para você.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "la réponse", "translation": "a resposta", "example_fr": "Je n'ai pas encore la réponse.", "example_pt": "Ainda não tenho a resposta.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "la vie", "translation": "a vida", "example_fr": "La vie est courte, profite-en.", "example_pt": "A vida é curta, aproveita.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "l'histoire", "translation": "a história", "example_fr": "Raconte-moi une histoire.", "example_pt": "Me conta uma história.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le moment", "translation": "o momento", "example_fr": "Attends un moment, s'il te plaît.", "example_pt": "Espera um momento, por favor.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "la chose", "translation": "a coisa", "example_fr": "J'ai encore une chose à te dire.", "example_pt": "Ainda tenho uma coisa para te dizer.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le mot", "translation": "a palavra", "example_fr": "Je ne connais pas ce mot.", "example_pt": "Não conheço essa palavra.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "la voix", "translation": "a voz", "example_fr": "Elle a une voix douce.", "example_pt": "Ela tem uma voz suave.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "le visage", "translation": "o rosto", "example_fr": "Il a un visage familier.", "example_pt": "Ele tem um rosto familiar.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "la main", "translation": "a mão", "example_fr": "Donne-moi la main.", "example_pt": "Me dá a mão.", "category": "Substantivos recorrentes em diálogos (pessoas, lugares e conceitos) (50)"}, {"word": "grand / grande", "translation": "grande", "example_fr": "C'est une grande maison.", "example_pt": "É uma casa grande.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "petit / petite", "translation": "pequeno", "example_fr": "Il a un petit chien.", "example_pt": "Ele tem um cachorro pequeno.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "bon / bonne", "translation": "bom", "example_fr": "Ce plat est très bon.", "example_pt": "Esse prato está muito bom.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "mauvais / mauvaise", "translation": "ruim", "example_fr": "La nouvelle est mauvaise.", "example_pt": "A notícia é ruim.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "beau / belle", "translation": "bonito", "example_fr": "Quelle belle robe !", "example_pt": "Que vestido bonito!", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "nouveau / nouvelle", "translation": "novo", "example_fr": "J'ai acheté une nouvelle voiture.", "example_pt": "Comprei um carro novo.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "vieux / vieille", "translation": "velho", "example_fr": "C'est un vieux quartier de la ville.", "example_pt": "É um bairro antigo da cidade.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "jeune", "translation": "jovem", "example_fr": "Elle est encore très jeune.", "example_pt": "Ela ainda é bem jovem.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "heureux / heureuse", "translation": "feliz", "example_fr": "Je suis très heureux pour toi.", "example_pt": "Estou muito feliz por você.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "triste", "translation": "triste", "example_fr": "Il a l'air triste aujourd'hui.", "example_pt": "Ele parece triste hoje.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "content / contente", "translation": "contente", "example_fr": "Je suis content de te voir.", "example_pt": "Estou contente em te ver.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "fatigué / fatiguée", "translation": "cansado", "example_fr": "Je suis fatigué après le travail.", "example_pt": "Estou cansado depois do trabalho.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "difficile", "translation": "difícil", "example_fr": "Cet exercice est difficile.", "example_pt": "Esse exercício é difícil.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "facile", "translation": "fácil", "example_fr": "C'est facile à comprendre.", "example_pt": "É fácil de entender.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "important / importante", "translation": "importante", "example_fr": "C'est un rendez-vous important.", "example_pt": "É um compromisso importante.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "différent / différente", "translation": "diferente", "example_fr": "Chaque ville est différente.", "example_pt": "Cada cidade é diferente.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "même", "translation": "mesmo", "example_fr": "On a le même problème.", "example_pt": "A gente tem o mesmo problema.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "autre", "translation": "outro", "example_fr": "Je préfère l'autre chemise.", "example_pt": "Eu prefiro a outra camisa.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "tout / toute", "translation": "todo", "example_fr": "Toute la famille est là.", "example_pt": "Toda a família está aqui.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "beaucoup", "translation": "muito", "example_fr": "Merci beaucoup pour ton aide.", "example_pt": "Muito obrigado pela sua ajuda.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "peu", "translation": "pouco", "example_fr": "Il reste peu de café.", "example_pt": "Sobra pouco café.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "très", "translation": "muito/bem", "example_fr": "C'est très gentil de ta part.", "example_pt": "É muito gentil da sua parte.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "trop", "translation": "demais", "example_fr": "Il fait trop chaud aujourd'hui.", "example_pt": "Está calor demais hoje.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "assez", "translation": "bastante/o suficiente", "example_fr": "J'ai assez mangé, merci.", "example_pt": "Comi o suficiente, obrigado.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "toujours", "translation": "sempre", "example_fr": "Il arrive toujours en retard.", "example_pt": "Ele sempre chega atrasado.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "jamais", "translation": "nunca", "example_fr": "Je ne mange jamais de viande.", "example_pt": "Eu nunca como carne.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "souvent", "translation": "frequentemente", "example_fr": "On se voit souvent le week-end.", "example_pt": "A gente se vê frequentemente no fim de semana.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "maintenant", "translation": "agora", "example_fr": "Je dois partir maintenant.", "example_pt": "Preciso ir agora.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "aujourd'hui", "translation": "hoje", "example_fr": "Aujourd'hui, il fait beau.", "example_pt": "Hoje o tempo está bom.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "demain", "translation": "amanhã", "example_fr": "On se voit demain matin.", "example_pt": "A gente se vê amanhã de manhã.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "hier", "translation": "ontem", "example_fr": "Hier, j'ai vu ton frère.", "example_pt": "Ontem eu vi seu irmão.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "ici", "translation": "aqui", "example_fr": "Viens ici, s'il te plaît.", "example_pt": "Vem aqui, por favor.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "là-bas", "translation": "lá/ali", "example_fr": "Le magasin est là-bas.", "example_pt": "A loja é ali.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "encore", "translation": "ainda/de novo", "example_fr": "Tu veux encore du café ?", "example_pt": "Você quer mais café?", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "déjà", "translation": "já", "example_fr": "Il est déjà parti.", "example_pt": "Ele já foi embora.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "bientôt", "translation": "em breve", "example_fr": "On se reverra bientôt.", "example_pt": "A gente se vê em breve.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "vraiment", "translation": "de verdade", "example_fr": "Je suis vraiment désolé.", "example_pt": "Sinto muito mesmo.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "peut-être", "translation": "talvez", "example_fr": "Peut-être qu'il va pleuvoir.", "example_pt": "Talvez vá chover.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "pourquoi", "translation": "por quê", "example_fr": "Pourquoi tu es en retard ?", "example_pt": "Por que você está atrasado?", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "parce que", "translation": "porque", "example_fr": "Je suis fatigué parce que j'ai beaucoup travaillé.", "example_pt": "Estou cansado porque trabalhei muito.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "comment", "translation": "como", "example_fr": "Comment tu t'appelles ?", "example_pt": "Como você se chama?", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "quand", "translation": "quando", "example_fr": "Quand est-ce que tu arrives ?", "example_pt": "Quando você chega?", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "où", "translation": "onde", "example_fr": "Où est la gare ?", "example_pt": "Onde fica a estação?", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "qui", "translation": "quem", "example_fr": "Qui a pris mon stylo ?", "example_pt": "Quem pegou minha caneta?", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "combien", "translation": "quanto", "example_fr": "Combien ça coûte ?", "example_pt": "Quanto custa isso?", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "merci", "translation": "obrigado", "example_fr": "Merci beaucoup pour tout.", "example_pt": "Muito obrigado por tudo.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "s'il vous plaît", "translation": "por favor, formal", "example_fr": "Un café, s'il vous plaît.", "example_pt": "Um café, por favor.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "désolé / désolée", "translation": "desculpa", "example_fr": "Désolé pour le retard.", "example_pt": "Desculpa pelo atraso.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "bien sûr", "translation": "claro", "example_fr": "Bien sûr, je peux t'aider.", "example_pt": "Claro, posso te ajudar.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}, {"word": "d'accord", "translation": "combinado/tá bom", "example_fr": "D'accord, on se voit à midi.", "example_pt": "Combinado, a gente se vê ao meio-dia.", "category": "Adjetivos, advérbios e palavras-chave de conversação (50)"}];
+
+  const STORAGE_KEY = 'french-flashcards-index';
+  let idx = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10);
+  if (isNaN(idx) || idx < 0 || idx >= WORDS.length) idx = 0;
+
+  const card = document.getElementById('card');
+  const wordFr = document.getElementById('wordFr');
+  const wordPt = document.getElementById('wordPt');
+  const exampleFr = document.getElementById('exampleFr');
+  const examplePt = document.getElementById('examplePt');
+  const category = document.getElementById('category');
+  const counter = document.getElementById('counter');
+  const progressFill = document.getElementById('progressFill');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function render(){
+    const w = WORDS[idx];
+    card.classList.add('enter');
+    requestAnimationFrame(()=>{
+      wordFr.textContent = w.word;
+      wordPt.textContent = w.translation;
+      exampleFr.textContent = w.example_fr;
+      examplePt.textContent = w.example_pt;
+      category.textContent = w.category.replace(/\s*\(\d+\)$/, '');
+      counter.textContent = (idx+1) + ' / ' + WORDS.length;
+      progressFill.style.width = ((idx+1)/WORDS.length*100) + '%';
+      prevBtn.disabled = idx === 0;
+      nextBtn.textContent = (idx === WORDS.length-1) ? 'Recomeçar ↺' : 'Próxima →';
+      requestAnimationFrame(()=> card.classList.remove('enter'));
+    });
+    localStorage.setItem(STORAGE_KEY, idx);
+  }
+
+  function next(){
+    idx = (idx + 1) % WORDS.length;
+    render();
+  }
+  function prev(){
+    if (idx === 0) return;
+    idx -= 1;
+    render();
+  }
+
+  nextBtn.addEventListener('click', next);
+  prevBtn.addEventListener('click', prev);
+
+  card.addEventListener('click', (e)=>{
+    const rect = card.getBoundingClientRect();
+    const clickX = e.clientX - rect.left;
+    if (clickX < rect.width/2) prev(); else next();
+  });
+  card.addEventListener('keydown', (e)=>{
+    if (e.key === 'Enter' || e.key === ' ') next();
+  });
+
+  document.addEventListener('keydown', (e)=>{
+    if (e.key === 'ArrowRight') next();
+    if (e.key === 'ArrowLeft') prev();
+  });
+
+  // swipe support
+  let touchStartX = null;
+  card.addEventListener('touchstart', (e)=>{ touchStartX = e.touches[0].clientX; }, {passive:true});
+  card.addEventListener('touchend', (e)=>{
+    if (touchStartX === null) return;
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 40){ dx < 0 ? next() : prev(); }
+    touchStartX = null;
+  }, {passive:true});
+
+  render();
+</script>
+</body>
+</html>
